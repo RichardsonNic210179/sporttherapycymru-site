@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Tick from '../components/Tick.astro';
 import { images } from '../assets/images.js';
-import { business, prices, routes } from '../data/site.js';
+import { business, routes } from '../data/site.js';
 
 const shareImage = await getImage({
   src: images.back,
@@ -14,18 +14,7 @@ const shareImage = await getImage({
   format: 'jpg',
 });
 
-const voucherOrder = [
-  { minutes: 45, group: 'sports', name: 'sports massage' },
-  { minutes: 60, group: 'sports', name: 'sports massage' },
-  { minutes: 90, group: 'sports', name: 'sports massage' },
-  { minutes: 60, group: 'oscillation', name: 'deep tissue and deep oscillation' },
-  { minutes: 90, group: 'oscillation', name: 'deep tissue and deep oscillation' },
-];
-
-const vouchers = voucherOrder.map((item) => {
-  const price = prices.find((entry) => entry.minutes === item.minutes && entry.group === item.group);
-  return `${item.minutes} mins ${item.name}, £${price.amount}`;
-});
+const voucherAmounts = [45, 55, 80, 100];
 
 const faqs = [
   {
@@ -35,7 +24,7 @@ const faqs = [
   },
   {
     question: 'How long is a voucher valid?',
-    answer: '6 months from the date of purchase.',
+    answer: "Vouchers don't expire.",
   },
   {
     question: 'Which treatments can a voucher be used for?',
@@ -46,8 +35,8 @@ const faqs = [
     answer: "It's sent by email.",
   },
   {
-    question: 'Can I book online with a voucher?',
-    answer: 'Yes. Just type "gift voucher" in the booking notes when you book.',
+    question: 'How do I book an appointment with a voucher?',
+    answer: 'Please contact me to reserve an appointment.',
   },
 ];
 
@@ -64,7 +53,7 @@ const faqLd = {
 
 <BaseLayout
   title="Gift Vouchers in Cardiff | Sports Massage Therapy Cymru"
-  description="Sports massage gift vouchers in Cardiff from £45, the perfect Christmas gift for anyone who trains. Valid for 6 months. Contact me to buy one."
+  description="Sports massage gift vouchers in Cardiff from £45, the perfect Christmas gift for anyone who trains. Buy online and the voucher is emailed to you."
   ogImage={shareImage.src}
 >
   <section class="page-hero">
@@ -96,10 +85,10 @@ const faqLd = {
         <h2>Choose a voucher</h2>
         <ul class="ticks">
           {
-            vouchers.map((voucher) => (
+            voucherAmounts.map((amount) => (
               <li>
                 <Tick />
-                <span>{voucher}</span>
+                <span>£{amount}</span>
               </li>
             ))
           }
@@ -109,24 +98,20 @@ const faqLd = {
       <div class="p-group prose">
         <h2>Want a longer treatment?</h2>
         <p>
-          The person receiving the voucher can pay the difference to upgrade. For example, a £55 voucher for 60 minutes becomes a 90-minute massage for an extra £25.
+          If the person receiving the voucher wants more than the amount on it, the difference can be paid in advance. For example, a £55 voucher for 60 minutes becomes a 90-minute massage for an extra £25.
         </p>
       </div>
 
       <div class="p-group prose">
         <h2>How to buy a voucher</h2>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://app.squareup.com/gift/MLVFENQ7HDCCD/order" target="_blank" rel="noopener">Buy a voucher</a>
+        </div>
+        <p>Pay by card and the voucher is emailed to you.</p>
         <p>
-          <a href={business.booking}>Book online</a>, get in touch by phone or text on <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>, by email at <a href={`mailto:${business.email}`}>{business.email}</a>, or through the <a href={routes.contact}>contact page</a>.
+          You can also buy by phone or text on <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>, by email at <a href={`mailto:${business.email}`}>{business.email}</a>, or through the <a href={routes.contact}>contact page</a>.
         </p>
         <a class="btn btn-primary" href={routes.contact}>Contact me</a>
-        <div class="sessions">
-          <p>
-            <strong>Booking online? You MUST type "gift voucher" in the booking notes.</strong> Please book a couple of weeks in advance. This doesn't hold the person receiving the voucher to that date.
-          </p>
-        </div>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href={business.booking}>Book online</a>
-        </div>
       </div>
 
       <div class="p-group prose">
@@ -144,9 +129,7 @@ const faqLd = {
 
       <div class="p-group prose">
         <h2>Good to know</h2>
-        <p>
-          Vouchers are valid for 6 months from the date of purchase. Vouchers bought in special offers, such as Black Friday deals, may have different terms, which are shown on the voucher.
-        </p>
+        <p>Vouchers don't expire.</p>
       </div>
     </div>
   </section>
