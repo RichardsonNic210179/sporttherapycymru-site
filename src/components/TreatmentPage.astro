@@ -9,6 +9,13 @@ import Tick from './Tick.astro';
 import { business, routes } from '../data/site.js';
 
 const { treatment } = Astro.props;
+
+const tileAlts = {
+  elbow: "Nic pressing his elbow into a client's upper back during a deep-tissue massage",
+  cupping: "A row of clear dry-cupping cups along a client's hamstring, with a hand adjusting one cup",
+  neck: "Nic holding a seated client's head and treating her neck and shoulder",
+  back: "Nic treating a client's lower back during a Deep Oscillation Therapy session in Cardiff",
+};
 ---
 
 <BaseLayout title={treatment.title} description={treatment.description}>
@@ -232,7 +239,7 @@ const { treatment } = Astro.props;
                 <div class="ph">
                   <Picture
                     src={images[item.image]}
-                    alt=""
+                    alt={tileAlts[item.image]}
                     formats={['avif', 'webp']}
                     widths={[320, 480, 720]}
                     sizes="(max-width: 640px) 42vw, 30vw"
