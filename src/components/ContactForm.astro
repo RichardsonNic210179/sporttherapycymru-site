@@ -70,7 +70,7 @@ const fieldId = (name) => `${formName}-${name}`;
       <input id={fieldId('email')} name="email" type="email" autocomplete="email" required aria-required="true" />
     </div>
     {
-      formName === 'contact' && (
+      (formName === 'contact' || formName === 'homepage-contact') && (
         <div class="field full">
           <label for={fieldId('mobile')}>Mobile number <span>(optional)</span></label>
           <input id={fieldId('mobile')} name="mobile" type="tel" autocomplete="tel" />
