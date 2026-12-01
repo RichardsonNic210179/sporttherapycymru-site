@@ -231,7 +231,7 @@ export const deepOscillation = {
   facts: ['Gentle and non-invasive', '60 min £70 · 90 min £95', 'Birchgrove, Cardiff'],
   image: {
     key: 'back',
-    alt: 'Hands working on a client’s lower back in the treatment room',
+    alt: "Nic treating a client's lower back during a Deep Oscillation Therapy session in Cardiff",
   },
   what: {
     id: 'what-h',

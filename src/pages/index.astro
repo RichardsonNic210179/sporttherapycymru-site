@@ -8,6 +8,13 @@ import { bio, business, prices, routes, treatments } from '../data/site.js';
 const homePrices = prices.filter((price) => price.onHomepage);
 const ninetyFrom = Math.min(...prices.filter((price) => price.minutes === 90).map((price) => price.amount));
 
+const tileAlts = {
+  elbow: "Nic pressing his elbow into a client's upper back during a deep-tissue massage",
+  cupping: "A row of clear dry-cupping cups along a client's hamstring, with a hand adjusting one cup",
+  neck: "Nic holding a seated client's head and treating her neck and shoulder",
+  back: "Nic treating a client's lower back during a Deep Oscillation Therapy session in Cardiff",
+};
+
 const title = 'Sports massage in Cardiff | Sports Massage Therapy Cymru';
 const description =
   'Sports massage in Cardiff for injury recovery and prevention. Book Sports Massage Therapy Cymru in Birchgrove from £45, open 7 days.';
@@ -71,7 +78,7 @@ const description =
                 <div class="ph">
                   <Picture
                     src={images[item.image]}
-                    alt=""
+                    alt={tileAlts[item.image]}
                     formats={['avif', 'webp']}
                     widths={[320, 480, 720]}
                     sizes="(max-width: 640px) 42vw, 22vw"
