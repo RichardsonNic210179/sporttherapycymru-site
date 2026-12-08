@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
+import GoogleWordmark from '../components/GoogleWordmark.astro';
 import { images } from '../assets/images.js';
 import { bio, business, prices, routes, treatments } from '../data/site.js';
 
@@ -56,7 +57,7 @@ const description =
 
   <section class="stats" aria-label="At a glance">
     <ul class="wrap">
-      <li><div class="n">200+<small>reviews</small></div><p>Five-star rated on Google</p></li>
+      <li><div class="n">200+<small>reviews</small></div><p>Five-star rated on <GoogleWordmark /></p></li>
       <li><div class="n">7<small>days</small></div><p>Open every day from 8:30am</p></li>
     </ul>
   </section>

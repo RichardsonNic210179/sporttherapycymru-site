@@ -66,6 +66,12 @@ h3{font-size:32px;line-height:1}
 .stats li:last-child{border-right:0}
 .stats .n{font:800 64px/1 var(--cond);color:var(--text);text-transform:uppercase}
 .stats .n small{font-size:28px;color:var(--copper);margin-left:4px}
+/* REVIEWS stays on its own line under 200+, on phones and on desktop. */
+.stats li:first-child .n{display:flex;flex-direction:column;align-items:flex-start;row-gap:2px}
+.stats li:first-child .n small{margin-left:0}
+/* The site-wide img rule is display:block, which would drop the wordmark onto its own line. */
+.g-wordmark{display:inline-block;width:auto;max-width:none;height:1.22em;vertical-align:-0.28em}
+.stats p .g-wordmark{height:1.35em;vertical-align:-0.34em}
 
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .stats p{color:var(--muted);font-size:16px;margin-top:var(--s2)}
