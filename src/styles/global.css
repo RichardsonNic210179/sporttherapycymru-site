@@ -66,11 +66,9 @@ h3{font-size:32px;line-height:1}
 .stats li:last-child{border-right:0}
 .stats .n{font:800 64px/1 var(--cond);color:var(--text);text-transform:uppercase}
 .stats .n small{font-size:28px;color:var(--copper);margin-left:4px}
-/* 200+ and the G stay together. REVIEWS is always the line underneath. */
+/* REVIEWS stays on its own line under 200+, on phones and on desktop. */
 .stats li:first-child .n{display:flex;flex-direction:column;align-items:flex-start;row-gap:2px}
 .stats li:first-child .n small{margin-left:0}
-.stats .n-with-logo{display:inline-flex;align-items:center;gap:.14em;white-space:nowrap}
-.stats .g-icon{display:block;height:.74em;width:auto;max-width:none}
 /* The site-wide img rule is display:block, which would drop the wordmark onto its own line. */
 .g-wordmark{display:inline-block;width:auto;max-width:none;height:1.22em;vertical-align:-0.28em}
 .stats p .g-wordmark{height:1.35em;vertical-align:-0.34em}
@@ -213,8 +211,7 @@ footer li{margin-bottom:10px}
   .hero p.lede{font-size:18px}
   .hero-cta{flex-direction:column}
   .hero-tag{display:none}
-  /* Wide enough for "200+" plus the G, and for "Five-star rated on", down to 320px. */
-  .stats ul{grid-template-columns:minmax(9.8rem,1.22fr) minmax(6.5rem,1fr)}
+  .stats ul{grid-template-columns:1fr 1fr}
   .stats li{padding:var(--s5) var(--s3) var(--s5) 0!important;border-right:1px solid var(--line);border-bottom:0}
   .stats li:nth-child(even){padding-left:var(--s4)!important;border-left:0}
   .stats li:last-child{border-right:0}
