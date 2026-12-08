@@ -66,13 +66,14 @@ h3{font-size:32px;line-height:1}
 .stats li:last-child{border-right:0}
 .stats .n{font:800 64px/1 var(--cond);color:var(--text);text-transform:uppercase}
 .stats .n small{font-size:28px;color:var(--copper);margin-left:4px}
-/* 200+ and the wordmark stay one unit. REVIEWS wraps under them when the line is short. */
-.stats li:first-child .n{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.22em}
+/* 200+ and the G stay together. REVIEWS is always the line underneath. */
+.stats li:first-child .n{display:flex;flex-direction:column;align-items:flex-start;row-gap:2px}
 .stats li:first-child .n small{margin-left:0}
-.stats .n-with-logo{display:inline-flex;align-items:center;gap:.16em;white-space:nowrap}
-.stats .n .g-wordmark{height:.58em;margin:0;vertical-align:unset}
+.stats .n-with-logo{display:inline-flex;align-items:center;gap:.14em;white-space:nowrap}
+.stats .g-icon{display:block;height:.74em;width:auto;max-width:none}
 /* The site-wide img rule is display:block, which would drop the wordmark onto its own line. */
 .g-wordmark{display:inline-block;width:auto;max-width:none;height:1.22em;vertical-align:-0.28em}
+.stats p .g-wordmark{height:1.35em;vertical-align:-0.34em}
 
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .stats p{color:var(--muted);font-size:16px;margin-top:var(--s2)}
@@ -212,14 +213,12 @@ footer li{margin-bottom:10px}
   .hero p.lede{font-size:18px}
   .hero-cta{flex-direction:column}
   .hero-tag{display:none}
-  /* Left track stays wide enough for "200+" plus the wordmark down to 320px.
-     min-content is that pair; the right track keeps room for "7 DAYS". */
-  .stats ul{grid-template-columns:minmax(min-content,1.35fr) minmax(104px,1fr)}
+  /* Wide enough for "200+" plus the G, and for "Five-star rated on", down to 320px. */
+  .stats ul{grid-template-columns:minmax(9.8rem,1.22fr) minmax(6.5rem,1fr)}
   .stats li{padding:var(--s5) var(--s3) var(--s5) 0!important;border-right:1px solid var(--line);border-bottom:0}
   .stats li:nth-child(even){padding-left:var(--s4)!important;border-left:0}
   .stats li:last-child{border-right:0}
   .stats .n{font-size:48px}
-  .stats .n .g-wordmark{height:.54em}
   section.block{padding:var(--s8) 0}
   .head{gap:var(--s4);margin-bottom:var(--s6)}.head p{justify-self:start}
   .tiles{grid-template-columns:1fr;gap:var(--s3)}
@@ -244,14 +243,6 @@ footer li{margin-bottom:10px}
   .f-top h2{font-size:48px}
   .f-grid{grid-template-columns:1fr}
   .f-bottom{flex-direction:column;gap:8px}
-}
-@media (max-width:430px){
-  /* Keep the left column about as wide as "200+" plus the wordmark, so the
-     subtitle wraps and the spare width stays on the "7 DAYS" side. */
-  .stats ul{grid-template-columns:minmax(min-content,12.15rem) minmax(6.4rem,1fr)}
-}
-@media (min-width:641px) and (max-width:880px){
-  .stats ul{grid-template-columns:minmax(23.5rem,1.15fr) minmax(0,1fr)}
 }
 @media (max-width:380px){.bar{gap:6px}.brand{gap:6px;min-width:0}.brand img{display:block;width:32px;height:auto}.brand span{font-size:14px;letter-spacing:0}.bar .btn{padding:0 8px;font-size:13px}}
 
