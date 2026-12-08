@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GoogleWordmark from '../components/GoogleWordmark.astro';
 import { business, reviews, routes } from '../data/site.js';
 
 const title = 'Sports massage reviews in Cardiff | Sports Massage Therapy Cymru';
@@ -17,7 +18,7 @@ const description =
           <p class="kicker">Reviews</p>
           <h1 id="r-h">What clients say</h1>
           <p class="g-rating">
-            <span class="star" aria-hidden="true">★</span> Over 200 five-star <span class="nw">Google reviews</span>
+            <span class="star" aria-hidden="true">★</span> Over 200 five-star <span class="nw"><GoogleWordmark /> reviews</span>
           </p>
         </div>
         <div class="rev-actions">
