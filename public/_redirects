@@ -1,5 +1,5 @@
 # Live sitemap URLs. One hop only.
-# Built pages are not listed here. Unbuilt pages use a temporary 302.
+# Built pages are not listed here.
 
 # Permanent
 /home / 301
@@ -10,7 +10,8 @@
 /benefits-of-sports-massage-cardiff-injury-recovery-rehabiliation- /benefits-of-sports-massage-cardiff-injury-recovery-rehabilitation 301
 /benefits-of-dry-cupping /dry-cupping-sports-massage-cardiff-injury-prevention-rehabilitation 301
 /benefits-of-dry-cupping/ /dry-cupping-sports-massage-cardiff-injury-prevention-rehabilitation 301
+# Forced so this redirect still wins if a file is published at the old path.
+/about-sports-massage-cardiff-injury-prevention-rehabilitation /#about 301!
 
 # Temporary until those pages exist
-/about-sports-massage-cardiff-injury-prevention-rehabilitation /#about 302
 /gallery-sports-massage-cardiff-injury-prevention-rehabilitation / 302
