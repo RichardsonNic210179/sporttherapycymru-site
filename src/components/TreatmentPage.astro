@@ -10,6 +10,18 @@ import { business, routes } from '../data/site.js';
 
 const { treatment } = Astro.props;
 
+const faqLd = treatment.faqs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: treatment.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    }
+  : null;
+
 const tileAlts = {
   elbow: "Nic pressing his elbow into a client's upper back during a deep-tissue massage",
   cupping: "A row of clear dry-cupping cups along a client's hamstring, with a hand adjusting one cup",
@@ -260,4 +272,5 @@ const tileAlts = {
       </ul>
     </div>
   </section>
+  {faqLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />}
 </BaseLayout>

@@ -37,6 +37,7 @@ export const business = {
   sameAs: [
     'https://www.instagram.com/sportsmassage_therapy_cymru/',
     'https://www.facebook.com/profile.php?id=100095621850067',
+    'https://g.page/r/CfhXp2wjENMzEBE',
   ],
   instagram: 'https://www.instagram.com/sportsmassage_therapy_cymru/',
   facebook: 'https://www.facebook.com/profile.php?id=100095621850067',

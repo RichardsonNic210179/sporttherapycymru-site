@@ -6,6 +6,23 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { Picture } from 'astro:assets';
 import { images } from '../assets/images.js';
 import { business, priceGroups, routes } from '../data/site.js';
+
+const faqs = [
+  {
+    question: 'Not sure which to book?',
+    answer: "Call or send a message and I'll help you pick the right session. I always reply to all queries.",
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
 ---
 
 <BaseLayout
@@ -88,4 +105,5 @@ import { business, priceGroups, routes } from '../data/site.js';
     heading="Ready when you are"
     text={`Open 7 days in Birchgrove, Cardiff. ${business.hoursLabel.weekday}, ${business.hoursLabel.weekend}.`}
   />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
 </BaseLayout>

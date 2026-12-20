@@ -30,6 +30,13 @@ export const sportsMassage = {
     body: "Using advanced techniques, sports massage helps improve circulation, release tight muscles, and restore normal movement patterns. It's commonly used for:",
     ticks: ['Injury rehabilitation', 'Muscle recovery', 'Pain relief', 'Injury prevention'],
   },
+  faqs: [
+    {
+      question: 'What is sports massage?',
+      answer:
+        "Sports massage is a specialised form of deep tissue therapy that focuses on muscles, tendons, and soft tissue. Using advanced techniques, sports massage helps improve circulation, release tight muscles, and restore normal movement patterns. It's commonly used for: Injury rehabilitation, Muscle recovery, Pain relief, Injury prevention.",
+    },
+  ],
   who: {
     id: 'who-h',
     kicker: "Who it's for",
