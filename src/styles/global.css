@@ -128,6 +128,7 @@ section.block{padding:var(--s10) 0}
 .p-row .amt{font:800 56px/1 var(--cond);color:var(--copper)}
 .p-note{margin-top:var(--s5);color:var(--muted)}
 .p-note a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.cost-answer{color:var(--muted);margin-bottom:var(--s4)}
 /* location */
 .loc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s4)}
 .loc-card{background:var(--panel);padding:var(--s7);border-radius:var(--r)}

@@ -69,6 +69,9 @@ const faqLd = {
         priceGroups.map((group) => (
           <div class="p-group">
             <h2 id={group.id}>{group.title}</h2>
+            {group.id === 'sm-h' && (
+              <p class="cost-answer">How much does a sports massage cost? A sports massage is £45 for 45 minutes, £55 for 60 minutes, or £80 for 90 minutes. Every price includes all treatments.</p>
+            )}
             <div class="p-rows">
               {group.items.map((price) => (
                 <div class="p-row">
